@@ -8583,7 +8583,9 @@ void deformer_Keyframe_Player()
                         }
                     }
                 }
-                apply_Pose_position_keyframes(D, D->P, D->Delta, 1);
+
+                if(D->P != NULL) /* Advise deformer keyframe at frame 0 */
+                    apply_Pose_position_keyframes(D, D->P, D->Delta, 1);
 
                 move_Trajectories_Transformers_D(D, frame, subdLevel); // change to Deformer related IK goals and constraints
 
@@ -15358,6 +15360,20 @@ void set_Bind_Mode()
         //set_Object_Mode();
 
         //hier_start = 0;
+
+        /*
+        put first keyframe for current deformer at frame 0
+        */
+        if (deformerIndex > 0 && currentDeformer_Node >= 0)
+        {
+            frame = 0;
+
+            D = deformers[currentDeformer_Node];
+            insert_Deformer_keyframe(D, frame, 0);
+
+            Draw_Timeline();
+            Draw_Morph_Timeline();
+        }
     }
 
     //poly_Render(tripsRender, wireframe, splitview, CamDist, 1, subdLevel);
