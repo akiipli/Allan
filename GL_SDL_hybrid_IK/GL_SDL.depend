@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1796467176 source:c:\gl_sdl_hybrid_ik\main.c
+1796475412 source:c:\gl_sdl_hybrid_ik\main.c
 	<Windows.h>
 	"Dialog.h"
 	<dirent.h>
@@ -92,7 +92,7 @@
 
 1754386068 c:\gl_sdl_hybrid_ik\deformer.h
 
-1754386068 c:\gl_sdl_hybrid_ik\poses.h
+1796475412 c:\gl_sdl_hybrid_ik\poses.h
 
 1754386068 c:\gl_sdl_hybrid_ik\bones.h
 

@@ -737,6 +737,11 @@ void fill_Start_Pose(deformer * D, pose * P, int linear_pose)
 
             T = D->Transformers[t];
 
+            if (T->Trj != NULL)
+            {
+                continue;
+            }
+
             if (T->Timeline != NULL)
             {
                 Tm = T->Timeline;

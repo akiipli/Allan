@@ -8222,6 +8222,7 @@ void goto_Deformer_Frame_(deformer * D, int frame)
                     create_Inbetween_Frame_Pose(D, frame, D->linear_pose);
                 }
             }
+
             apply_Pose_position_keyframes(D, D->P, D->Delta, 1);
 
             move_Trajectories_Transformers_D(D, frame, subdLevel); // change to Deformer related IK goals and constraints
@@ -8584,8 +8585,7 @@ void deformer_Keyframe_Player()
                     }
                 }
 
-                if(D->P != NULL) /* Advise deformer keyframe at frame 0 */
-                    apply_Pose_position_keyframes(D, D->P, D->Delta, 1);
+                apply_Pose_position_keyframes(D, D->P, D->Delta, 1);
 
                 move_Trajectories_Transformers_D(D, frame, subdLevel); // change to Deformer related IK goals and constraints
 
