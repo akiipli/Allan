@@ -848,7 +848,13 @@ int insert_trj_keyframe(transformer * T, int frame, float Value)
                 Tm->Acceleration[0].a_exponent = ACCELERATION_DEFAULT_OUT;
                 Tm->Acceleration[0].b_exponent = ACCELERATION_DEFAULT_IN;
                 Tm->Values[0].trj_val = Value;
+                Tm->Values[0].rot[0] = T->rot[0];
+                Tm->Values[0].rot[1] = T->rot[1];
                 Tm->Values[0].rot[2] = T->rot[2]; // Roll
+
+                Tm->Values[0].scl[0] = T->scl[0];
+                Tm->Values[0].scl[1] = T->scl[1];
+                Tm->Values[0].scl[2] = T->scl[2];
 
                 return 1;
             }
@@ -916,7 +922,13 @@ int insert_trj_keyframe(transformer * T, int frame, float Value)
                 Tm->Acceleration[index].a_exponent = ACCELERATION_DEFAULT_OUT;
                 Tm->Acceleration[index].b_exponent = ACCELERATION_DEFAULT_IN;
                 Tm->Values[index].trj_val = Value;
+                Tm->Values[index].rot[0] = T->rot[0];
+                Tm->Values[index].rot[1] = T->rot[1];
                 Tm->Values[index].rot[2] = T->rot[2]; // Roll
+
+                Tm->Values[index].scl[0] = T->scl[0];
+                Tm->Values[index].scl[1] = T->scl[1];
+                Tm->Values[index].scl[2] = T->scl[2];
 
                 return 1;
             }
@@ -928,7 +940,13 @@ int insert_trj_keyframe(transformer * T, int frame, float Value)
             Tm->Acceleration[index].a_exponent = ACCELERATION_DEFAULT_OUT;
             Tm->Acceleration[index].b_exponent = ACCELERATION_DEFAULT_IN;
             Tm->Values[index].trj_val = Value;
+            Tm->Values[index].rot[0] = T->rot[0];
+            Tm->Values[index].rot[1] = T->rot[1];
             Tm->Values[index].rot[2] = T->rot[2]; // Roll
+
+            Tm->Values[index].scl[0] = T->scl[0];
+            Tm->Values[index].scl[1] = T->scl[1];
+            Tm->Values[index].scl[2] = T->scl[2];
 
             return 1;
         }

@@ -233,6 +233,8 @@ trajectory_Pack get_T_Trajectory_value(transformer * T, int frame)
             frame0 = Tm->current_Segment;
             frame1 = Tm->current_Segment + 1;
 
+            if (frame1 >= Tm->key_frames) frame1 = frame0;
+
             frame00 = Tm->Frames[frame0];
             frame11 = Tm->Frames[frame1];
 
@@ -337,6 +339,8 @@ void create_Inbetween_Frame_Pose(deformer * D, int frame, int linear_pose)
             {
                 frame0 = Tm->current_Segment;
                 frame1 = Tm->current_Segment + 1;
+
+                if (frame1 >= Tm->key_frames) frame1 = frame0;
 
                 frame00 = Tm->Frames[frame0];
                 frame11 = Tm->Frames[frame1];
@@ -518,6 +522,8 @@ void create_Inbetween_Frame_Morf(deformer * D, int frame)
             {
                 frame0 = Tmm->current_Segment;
                 frame1 = Tmm->current_Segment + 1;
+
+                if (frame1 >= Tmm->key_frames) frame1 = frame0;
 
                 frame00 = Tmm->Frames[frame0];
                 frame11 = Tmm->Frames[frame1];

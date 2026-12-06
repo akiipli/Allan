@@ -7,6 +7,11 @@ Such overwrites tend to corrupt these scenes*/
 Author here is:
 Allan Kiipli
 
+3:40 PM 12/6/2026
+Messing with keyframe animation system. Fiss starts with trajectory animation. There to maintain sync with regular keyframes, is recommended
+to insert also trajectory keyframes. Then also deleting keyframes yields more expected results. Ctrl + I inserts regular keyframe, I in Trajectory
+List puts trajectory keyframe at current frame and value. At the moment Trajectory keyframe puts values also for rotation and scale.
+
 10:34 AM 5/13/2025
 Ctrl + H switches Planar projection for rendering.
 
