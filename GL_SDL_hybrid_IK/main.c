@@ -15364,16 +15364,6 @@ void set_Bind_Mode()
         /*
         put first keyframe for current deformer at frame 0
         */
-        if (deformerIndex > 0 && currentDeformer_Node >= 0)
-        {
-            frame = 0;
-
-            D = deformers[currentDeformer_Node];
-            insert_Deformer_keyframe(D, frame, 0);
-
-            Draw_Timeline();
-            Draw_Morph_Timeline();
-        }
     }
 
     //poly_Render(tripsRender, wireframe, splitview, CamDist, 1, subdLevel);
