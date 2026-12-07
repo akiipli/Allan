@@ -848,6 +848,13 @@ int insert_trj_keyframe(transformer * T, int frame, float Value)
                 Tm->Acceleration[0].a_exponent = ACCELERATION_DEFAULT_OUT;
                 Tm->Acceleration[0].b_exponent = ACCELERATION_DEFAULT_IN;
                 Tm->Values[0].trj_val = Value;
+
+                /*
+                Since trajectory keyframes are managed by common animation timeline
+                we need to include basic rotation and scale.
+                To overcome change hierarchy with dedicated trajectory nodes.
+                */
+
                 Tm->Values[0].rot[0] = T->rot[0];
                 Tm->Values[0].rot[1] = T->rot[1];
                 Tm->Values[0].rot[2] = T->rot[2]; // Roll
@@ -922,6 +929,13 @@ int insert_trj_keyframe(transformer * T, int frame, float Value)
                 Tm->Acceleration[index].a_exponent = ACCELERATION_DEFAULT_OUT;
                 Tm->Acceleration[index].b_exponent = ACCELERATION_DEFAULT_IN;
                 Tm->Values[index].trj_val = Value;
+
+                /*
+                Since trajectory keyframes are managed by common animation timeline
+                we need to include basic rotation and scale.
+                To overcome change hierarchy with dedicated trajectory nodes.
+                */
+
                 Tm->Values[index].rot[0] = T->rot[0];
                 Tm->Values[index].rot[1] = T->rot[1];
                 Tm->Values[index].rot[2] = T->rot[2]; // Roll
@@ -940,6 +954,13 @@ int insert_trj_keyframe(transformer * T, int frame, float Value)
             Tm->Acceleration[index].a_exponent = ACCELERATION_DEFAULT_OUT;
             Tm->Acceleration[index].b_exponent = ACCELERATION_DEFAULT_IN;
             Tm->Values[index].trj_val = Value;
+
+            /*
+            Since trajectory keyframes are managed by common animation timeline
+            we need to include basic rotation and scale.
+            To overcome change hierarchy with dedicated trajectory nodes.
+            */
+
             Tm->Values[index].rot[0] = T->rot[0];
             Tm->Values[index].rot[1] = T->rot[1];
             Tm->Values[index].rot[2] = T->rot[2]; // Roll
