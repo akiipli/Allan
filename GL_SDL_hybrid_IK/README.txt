@@ -7,6 +7,10 @@ Such overwrites tend to corrupt these scenes*/
 Author here is:
 Allan Kiipli
 
+12:02 PM 12/7/2026
+Now putting keyframe in Timeline with Ctrl + I does not put it for trajectory bound transformer. This ensures that trajectory animations
+are easier to manage. Visibility of trajectory keyframe depends on Timeline Indie mode.
+
 3:40 PM 12/6/2026
 Messing with keyframe animation system. Fiss starts with trajectory animation. There to maintain sync with regular keyframes, is recommended
 to insert also trajectory keyframes. Then also deleting keyframes yields more expected results. Ctrl + I inserts regular keyframe, I in Trajectory

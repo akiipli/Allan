@@ -95,6 +95,11 @@ void insert_Deformer_keyframe(deformer * D, int frame, int Indi)
     {
         T = D->Transformers[t];
 
+        if (T->Trj != NULL) /* To disable keyframe for trajectories, they are meant to get keys via trajectory menu */
+        {
+            continue;
+        }
+
         if (!Indi || (Indi && T->selected))
         {
             insert_keyframe(T, frame, D->linear_pose, D->Delta);
