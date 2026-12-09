@@ -24494,17 +24494,41 @@ int main(int argc, char * args[])
             {
                 if (currentCurve >= 0 && currentCurve < curvesIndex)
                 {
-                    object * O0 = curves[currentCurve]->O;
-                    delete_Curve(curves[currentCurve]);
-                    ordered_Curve_Selection();
-                    recreate_Segment_Selection();
-                    recreate_Cp_Selection();
-
-                    if (O0 != NULL)
+                    if(Vertex_Mode)
                     {
-                        if (O0->subdlevel > -1)
+                        if (selected_cps_count > 0)
                         {
-                            scan_for_Object_Patches(O0, subdLevel);
+                            CP = cps[selected_cps[selected_cps_count - 1]];
+                            if (CP->segment_count > 0)
+                            {
+                                C = CP->segments[0]->Curve;
+                            }
+
+                            if (C != NULL && C->selected && C->cps_count > 2 && C->O == NULL)
+                            {
+                                remove_CP_From_Curve(C, CP);
+                                update_Curve(C, subdLevel);
+                                update_Curve(C, subdLevel);
+                                recreate_Segment_Selection();
+                                recreate_Cp_Selection();
+                            }
+                        }
+                    }
+                    else
+                    {
+                        C = curves[currentCurve];
+                        object * O0 = C->O;
+                        delete_Curve(C);
+                        ordered_Curve_Selection();
+                        recreate_Segment_Selection();
+                        recreate_Cp_Selection();
+
+                        if (O0 != NULL)
+                        {
+                            if (O0->subdlevel > -1)
+                            {
+                                scan_for_Object_Patches(O0, subdLevel);
+                            }
                         }
                     }
                 }

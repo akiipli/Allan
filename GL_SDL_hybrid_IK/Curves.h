@@ -944,6 +944,7 @@ void remove_CP_From_Curve(curve * C, cp * CP)
     if (condition)
     {
         C->cps_count --;
+
         for (c = index; c < C->cps_count; c ++)
         {
             C->cps[c] = C->cps[c + 1];
@@ -964,10 +965,12 @@ void remove_CP_From_Curve(curve * C, cp * CP)
 
         int seg_count = 0;
 
+        /* find most two segments on curve associated with removed CP */
+
         for (s0 = 0; s0 < C->segment_count; s0 ++)
         {
             CS0 = C->segments[s0];
-            for (s = 0; s < CP->segment_count; s ++)
+            for (s = 0; s < CP->segment_count; s ++) /* CP may be a connecting point in net with more segments */
             {
                 CS = CP->segments[s];
                 if (CS == CS0)
@@ -983,14 +986,19 @@ void remove_CP_From_Curve(curve * C, cp * CP)
             }
         }
 
+        C->segment_count --; /* cps_count equals curve segment count */
+
         if (seg_count > 0)
         {
             S0 = S[seg_count - 1];
-            C->segment_count --;
+
             for (s0 = Idx[seg_count - 1]; s0 < C->segment_count; s0 ++)
             {
                 C->segments[s0] = C->segments[s0 + 1];
             }
+
+            if (index == 0)
+                C->cps[index]->segment_count--;
 
             // free S0 and its subsegments
 
@@ -998,6 +1006,9 @@ void remove_CP_From_Curve(curve * C, cp * CP)
             {
                 free_Subdivided_Segment(S0);
             }
+            /*
+            CP is still present in global cps array, but it is not saved or loaded
+            */
         }
     }
 }
