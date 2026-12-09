@@ -24517,17 +24517,20 @@ int main(int argc, char * args[])
                     else
                     {
                         C = curves[currentCurve];
-                        object * O0 = C->O;
-                        delete_Curve(C);
-                        ordered_Curve_Selection();
-                        recreate_Segment_Selection();
-                        recreate_Cp_Selection();
-
-                        if (O0 != NULL)
+                        if (C != NULL && C->selected)
                         {
-                            if (O0->subdlevel > -1)
+                            object * O0 = C->O;
+                            delete_Curve(C);
+                            ordered_Curve_Selection();
+                            recreate_Segment_Selection();
+                            recreate_Cp_Selection();
+
+                            if (O0 != NULL)
                             {
-                                scan_for_Object_Patches(O0, subdLevel);
+                                if (O0->subdlevel > -1)
+                                {
+                                    scan_for_Object_Patches(O0, subdLevel);
+                                }
                             }
                         }
                     }
