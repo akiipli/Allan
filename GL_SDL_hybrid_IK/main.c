@@ -24499,7 +24499,7 @@ int main(int argc, char * args[])
                         if (selected_cps_count > 0)
                         {
                             CP = cps[selected_cps[selected_cps_count - 1]];
-                            if (CP->segment_count > 0)
+                            if (CP->segment_count > 0 && CP->segments[0] != NULL) /* with CP intersections more sophisticated functions are necessary */
                             {
                                 C = CP->segments[0]->Curve;
                             }
