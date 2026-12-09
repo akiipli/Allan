@@ -1322,7 +1322,7 @@ void assert_Element_Selection()
                     O->selected_edges[O->selected_edges_count ++] = e;
             }
         }
-        else if (selection_Mode == 3) // verts
+        else if (selection_Mode == 3 || selection_Mode == CURVE_CP) // verts or curve cps
         {
             O->selected_verts_count = 0;
             for (v = 0; v < O->vertcount; v ++)
