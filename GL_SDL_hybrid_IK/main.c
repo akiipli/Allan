@@ -8340,9 +8340,14 @@ void deformer_Keyframe_Player()
 
     for (t = 0; t < transformerIndex; t ++)
     {
-        if (transformers[t]->Object != NULL && !transformers[t]->Object->binding)
+        T = transformers[t];
+        if (T != NULL)
         {
-            Transformer_Objects[Transformer_Objects_Count ++] = transformers[t]->Object;
+            O = T->Object;
+            if (O != NULL && O->binding == 0)
+            {
+                Transformer_Objects[Transformer_Objects_Count ++] = O;
+            }
         }
     }
 
@@ -24504,7 +24509,7 @@ int main(int argc, char * args[])
                                 C = CP->segments[0]->Curve;
                             }
 
-                            if (C != NULL && C->selected && C->cps_count > 2 && C->O == NULL)
+                            if (C != NULL && C->selected && C->cps_count > 2) // && C->O == NULL)
                             {
                                 remove_CP_From_Curve(C, CP);
                                 update_Curve(C, subdLevel);
