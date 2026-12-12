@@ -568,34 +568,59 @@ int save_Curves(char * curves_files_dir)
     if (F == NULL) return 0;
 
     fprintf(F, "Curves\n");
-    fprintf(F, "%d\n", curvesIndex);
 
+    int uniq_cp;
+    int condition = 0;
     int curve_segment_count = 0;
     int cps_count = 0;
+    unsigned * uniq_cp_list = calloc(cpsIndex, sizeof(unsigned));
 
-    for (c = 0; c < curvesIndex; c ++)
+    if (uniq_cp_list == NULL)
     {
-        C = curves[c];
-        fprintf(F, "%u\n", (unsigned)C);
-        fprintf(F, "%d\n", C->cps_count);
-        for (p = 0; p < C->cps_count; p ++)
-        {
-            cps_count ++;
-            CP = C->cps[p];
-            fprintf(F, "%u\n", (unsigned)CP);
-            fprintf(F, "%f\n", C->cps_continuity[p]);
-        }
-        fprintf(F, "%d\n", C->segment_count);
-        for (s = 0; s < C->segment_count; s ++)
-        {
-            curve_segment_count ++;
-            S = C->segments[s];
-            fprintf(F, "%u\n", (unsigned)S);
-        }
-        fprintf(F, "%d\n", C->open);
-        fprintf(F, "%u\n", (unsigned)C->O);
-        fprintf(F, "%u\n", (unsigned)C->Trj);
+        fprintf(F, "%d\n", 0);
     }
+    else
+    {
+        fprintf(F, "%d\n", curvesIndex);
+
+        for (c = 0; c < curvesIndex; c ++)
+        {
+            C = curves[c];
+            fprintf(F, "%u\n", (unsigned)C);
+            fprintf(F, "%d\n", C->cps_count);
+            for (p = 0; p < C->cps_count; p ++)
+            {
+                CP = C->cps[p];
+                condition = 1;
+                for (uniq_cp = 0; uniq_cp < cps_count; uniq_cp ++)
+                {
+                    if (uniq_cp_list[uniq_cp] == (unsigned)CP)
+                    {
+                        condition = 0;
+                        break;
+                    }
+                }
+                if (condition)
+                {
+                    uniq_cp_list[cps_count ++] = (unsigned)CP;
+                }
+
+                fprintf(F, "%u\n", (unsigned)CP);
+                fprintf(F, "%f\n", C->cps_continuity[p]);
+            }
+            fprintf(F, "%d\n", C->segment_count);
+            for (s = 0; s < C->segment_count; s ++)
+            {
+                curve_segment_count ++;
+                S = C->segments[s];
+                fprintf(F, "%u\n", (unsigned)S);
+            }
+            fprintf(F, "%d\n", C->open);
+            fprintf(F, "%u\n", (unsigned)C->O);
+            fprintf(F, "%u\n", (unsigned)C->Trj);
+        }
+    }
+
     fprintf(F, "\n");
     fclose(F);
 
@@ -645,12 +670,11 @@ int save_Curves(char * curves_files_dir)
     fprintf(F, "Cps\n");
     fprintf(F, "%d\n", cps_count);
 
-    for (c = 0; c < curvesIndex; c ++)
+    if (uniq_cp_list != NULL)
     {
-        C = curves[c];
-        for (p = 0; p < C->cps_count; p ++)
+        for (c = 0; c < cps_count; c ++)
         {
-            CP = C->cps[p];
+            CP = (cp*)uniq_cp_list[c];
             fprintf(F, "%u\n", (unsigned)CP);
             fprintf(F, "%f %f %f\n", CP->pos[0], CP->pos[1], CP->pos[2]);
             fprintf(F, "%d\n", CP->segment_count);
@@ -660,7 +684,9 @@ int save_Curves(char * curves_files_dir)
                 fprintf(F, "%u\n", (unsigned)S);
             }
         }
+        free(uniq_cp_list);
     }
+
     fprintf(F, "\n");
     fclose(F);
 
