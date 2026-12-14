@@ -2981,7 +2981,7 @@ void delete_Segment_Recursive(curve_segment * S)
     }
 
     segments[S->index] = NULL;
-    printf("segment deleted\n");
+    //printf("segment deleted\n");
     free(S);
 }
 

@@ -24526,7 +24526,7 @@ int main(int argc, char * args[])
                         {
                             object * O0 = C->O;
                             delete_Curve(C);
-                            ordered_Curve_Selection();
+                            //ordered_Curve_Selection();
                             recreate_Segment_Selection();
                             recreate_Cp_Selection();
 
