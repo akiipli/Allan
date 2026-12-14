@@ -2970,12 +2970,18 @@ void delete_Segment_Recursive(curve_segment * S)
     if (S->subdivided)
     {
         if (S->segment[0])
+        {
             delete_Segment_Recursive(S->segment[0]);
+        }
+
         if (S->segment[1])
+        {
             delete_Segment_Recursive(S->segment[1]);
+        }
     }
 
     segments[S->index] = NULL;
+    printf("segment deleted\n");
     free(S);
 }
 
