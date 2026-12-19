@@ -1006,6 +1006,8 @@ void ordered_Edges_Selection(object * O)
 
 void ordered_Verts_Selection(object * O)
 {
+    //printf("ordered Verts Selection\n");
+
     int s, p, condition;
     vertex * V;
 
@@ -1036,10 +1038,10 @@ void ordered_Verts_Selection(object * O)
     for (s = selected_verts_count0 - 1; s >= 0; s --)
     {
         selected_verts[selected_verts_count ++] = selected_verts0[s];
-//        printf("%d ", selected_verts0[s]->index);
+        //printf("%d ", selected_verts0[s]->index);
     }
 
-//    printf("\n");
+    //printf("\n");
 
     if (selected_verts_count > 0)
         currentVert = selected_verts[selected_verts_count - 1];
@@ -24526,7 +24528,7 @@ int main(int argc, char * args[])
                         {
                             object * O0 = C->O;
                             delete_Curve(C);
-                            //ordered_Curve_Selection();
+                            assert_Curve_Selection();
                             recreate_Segment_Selection();
                             recreate_Cp_Selection();
 
