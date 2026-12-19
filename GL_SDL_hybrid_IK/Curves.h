@@ -38,6 +38,7 @@ I could not determine the connection.
 #define OBJECT_SEGMENTS 10000
 
 #define CP_CONTINUITY 0.5
+#define MAX_CP_SEGMENTS 10
 
 int selected_curves[CURVES];
 int selected_curves_count = 0;
@@ -3011,7 +3012,9 @@ void delete_Curve(curve * C)
     curve_segment * S;
     cp * CP;
 
-    int condition, index;
+    curve_segment * cp_segment_buffer[MAX_CP_SEGMENTS];
+
+    int condition, index, new_cp_segment_count;
 
     if (O != NULL)
     {
@@ -3029,13 +3032,26 @@ void delete_Curve(curve * C)
         {
             CP = C->cps[p];
 
+            new_cp_segment_count = 0;
+
             for (s = 0; s < CP->segment_count; s ++)
             {
                 S = CP->segments[s];
-                if (S->Curve == C)
+                if (S != NULL && S->Curve == C)
                 {
-                    CP->segments[s] = NULL;
+                    //CP->segments[s] = NULL;
                 }
+                else if (S != NULL && new_cp_segment_count < MAX_CP_SEGMENTS)
+                {
+                    cp_segment_buffer[new_cp_segment_count ++] = S;
+                }
+            }
+
+            CP->segment_count = new_cp_segment_count;
+
+            for (s = 0; s < new_cp_segment_count; s ++)
+            {
+                CP->segments[s] = cp_segment_buffer[s];
             }
         }
 
