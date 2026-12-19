@@ -3029,6 +3029,20 @@ void delete_Curve(curve * C)
         {
             CP = C->cps[p];
 
+            for (s = 0; s < CP->segment_count; s ++)
+            {
+                S = CP->segments[s];
+                if (S->Curve == C)
+                {
+                    CP->segments[s] = NULL;
+                }
+            }
+        }
+
+        for (p = 0; p < C->cps_count; p ++)
+        {
+            CP = C->cps[p];
+
             if (CP->vert != NULL)
             {
                 condition = 1;
