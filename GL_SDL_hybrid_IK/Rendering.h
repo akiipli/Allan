@@ -8487,40 +8487,40 @@ void render_IK_Labels(int width, int height)
 
         label_cursor = 0;
 
-        if (T->style == ik_fixed)
+//        if (T->style == ik_fixed)
+//        {
+        point[0] = T->pos[0];
+        point[1] = T->pos[1];
+        point[2] = T->pos[2];
+
+        result = point_on_screen_GLU(point, coords);
+
+        if (result && label_count < LABELS)
         {
-            point[0] = T->pos[0];
-            point[1] = T->pos[1];
-            point[2] = T->pos[2];
+            L = labels[label_count ++];
+            L->x = coords[0] - 120;
+            L->y = height - (coords[1] + 10);
 
-            result = point_on_screen_GLU(point, coords);
-
-            if (result && label_count < LABELS)
+            if (T->style == ik_fixed)
             {
-                L = labels[label_count ++];
-                L->x = coords[0] - 120;
-                L->y = height - (coords[1] + 10);
-
-                if (T->style == ik_fixed)
-                {
-                    L->text[label_cursor] = 'F';
-                    label_cursor ++;
-                }
-
-                if (T->IK != NULL && T->IK->update)
-                {
-                    L->text[label_cursor] = 'U';
-                    label_cursor ++;
-                }
-
-                if (T->pin)
-                {
-                    L->text[label_cursor] = (char)(T->pin + 119); // 48
-                    label_cursor ++;
-                }
-
-                L->text[label_cursor] = '\0';
+                L->text[label_cursor] = 'F';
+                label_cursor ++;
             }
+
+            if (T->IK != NULL && T->IK->update && T == T->IK->B)
+            {
+                L->text[label_cursor] = 'U';
+                label_cursor ++;
+            }
+
+            if (T->pin)
+            {
+                L->text[label_cursor] = (char)(T->pin + 119); // 48
+                label_cursor ++;
+            }
+
+            L->text[label_cursor] = '\0';
+//            }
         }
     }
 

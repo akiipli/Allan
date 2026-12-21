@@ -911,11 +911,11 @@ void update_IKchains()
             memcpy(I->A->rotVec, I->rotVec_B, sizeof(float[3][3]));
             memcpy(I->A->rotVec_, I->rotVec_B, sizeof(float[3][3]));
 
-            memcpy(I->B->rotVec, I->rotVec_B, sizeof(float[3][3]));
-            memcpy(I->B->rotVec_, I->rotVec_B, sizeof(float[3][3]));
+//            memcpy(I->B->rotVec, I->rotVec_B, sizeof(float[3][3]));
+//            memcpy(I->B->rotVec_, I->rotVec_B, sizeof(float[3][3]));
 
             memcpy(I->A->rotVec_I, I->rotVec_B, sizeof(float[3][3]));
-            memcpy(I->B->rotVec_I, I->rotVec_B, sizeof(float[3][3]));
+//            memcpy(I->B->rotVec_I, I->rotVec_B, sizeof(float[3][3]));
 
             invert_Rotation_1(I->rotVec_I, I->rotVec_B);
 
