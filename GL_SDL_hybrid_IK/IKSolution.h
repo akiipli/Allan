@@ -1579,7 +1579,7 @@ void unfix_ik_goal(transformer * T)
 //    T->scl[2] *= (1 / T->parent->scl_vec[2]);
 //    normalize_rotation_parent(T);
 //    scale_axis(T);
-    T->IK->update = 1;
+//    T->IK->update = 1;
     solve_IK_Chain(T->IK);
     normalize_IK_Spine(T->IK);
 }
