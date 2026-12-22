@@ -1300,6 +1300,7 @@ ikChain * IKList[IKCHAINS];
 
 void order_deformers_IK_Chains(deformer * D)
 {
+    printf("order deformers IK Chains %s\n", D->Name);
     int c;
     transformer * T = D->Transformers[0];
     transformer * C;
@@ -1324,9 +1325,7 @@ void order_deformers_IK_Chains(deformer * D)
             order_IK_Chains(IKList, l, currentIK, C);
         }
 
-        D->IKchains[counter ++] = IKList[0];
-
-        for (i = 1; i < l[0]; i ++)
+        for (i = 0; i < l[0]; i ++)
         {
             if (counter >= D->IKchains_Count)
                 break;
@@ -1341,7 +1340,10 @@ void order_deformers_IK_Chains(deformer * D)
                 }
             }
             if (condition)
+            {
                 D->IKchains[counter ++] = IKList[i];
+                printf("%s\n", IKList[i]->Name);
+            }
         }
 
         //free(IKList);
