@@ -7,6 +7,10 @@ Such overwrites tend to corrupt these scenes*/
 Author here is:
 Allan Kiipli
 
+11:52 AM 12/23/2026
+About adding New Branch to Deformer. Single click (not click and drag), if multiple Locators are present in same spot. This lands selection to parent node.
+Confusion is created if IK chain stems from first Locator in Deformer. Then click and drag lands selection on last Locator in the spot.
+
 10:29 AM 12/23/2026
 When exiting Bind Mode now IK chains read Update variable to align or not align IK B joint (goal). This variable can be set in IK List.
 However if Update is off, rig men can orient IK goal manually. Such goals in Tripscode are part of hierarchy, and it means that manipulation

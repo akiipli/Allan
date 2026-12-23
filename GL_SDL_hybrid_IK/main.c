@@ -12381,6 +12381,8 @@ void add_Branch()
         D = deformers[currentDeformer_Node];
         transformer * T = transformers[currentLocator];
 
+        printf("%s\n", T->Name);
+
         int l, condition = 0;
 
         for (l = 0; l < locatorIndex; l ++)
