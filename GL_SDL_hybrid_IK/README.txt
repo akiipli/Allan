@@ -7,6 +7,11 @@ Such overwrites tend to corrupt these scenes*/
 Author here is:
 Allan Kiipli
 
+10:29 AM 12/23/2026
+When exiting Bind Mode now IK chains read Update variable to align or not align IK B joint (goal). This variable can be set in IK List.
+However if Update is off, rig men can orient IK goal manually. Such goals in Tripscode are part of hierarchy, and it means that manipulation
+like rotation affects remaining transformers in hierarchy tree. 
+
 12:02 PM 12/7/2026
 Now putting keyframe in Timeline with Ctrl + I does not put it for trajectory bound transformer. This ensures that trajectory animations
 are easier to manage. Visibility of trajectory keyframe depends on Timeline Indie mode.
